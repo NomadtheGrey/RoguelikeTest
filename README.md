@@ -20,13 +20,24 @@ Unity 4.x era, by the project's own evidence:
 - The solution file is in Visual Studio 2008 format
 - No `ProjectVersion.txt` — this project predates that bookkeeping
 
-## What it appears to be
+## What it is
 
-Procedural-generation experiments toward a roguelike: `Generator.cs`,
-`Generator2.cs` and `PerlinTest.cs` at the Assets root, a `3DTiles` set of
-numbered block models and prefabs for the generator to place, and two test
-scenes (`TestScene1`, `TestScene2`), all sitting on Unity's Standard Assets
-(character controllers, skyboxes, legacy particles).
+Procedural dungeon generation, learned and then aimed:
+
+- `PerlinTest.cs` is the classic Unity-docs exercise — fill a texture with
+  Perlin noise — the tutorial step.
+- `Generator.cs` puts the noise to work: it samples Perlin noise across a
+  24×24 grid and stamps a cube wherever the sample passes a threshold,
+  with room and hallway counts tracked alongside. Its own comment states
+  the intent: "for now use the tiles as rooms. Change them to a robust
+  set of rooms later."
+- `Generator2.cs` is that robust set, designed in its comments before it
+  was built: a starting room, a random number of exits, hallways that
+  extend, branch, and open doors into more rooms, recursively, until a
+  preset room count is reached. `MakeRoom` is implemented; `MakeHalls`
+  is still an empty method waiting its turn.
+- A `3DTiles` set of numbered block models and prefabs stands ready for
+  the generator to place, beside two test scenes.
 
 242 files, ~48 MB.
 
